@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>City Builder: Merge & Grow</title>
+    <!-- Yandex Games SDK -->
+    <script src="https://yandex.ru/games/sdk/v2"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #4F46E5; /* Indigo-600 */
+            font-family: 'Nunito', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        #root {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Keyframes for Yandex-ready animations */
+        @keyframes pop {
+            0% { transform: scale(0.6); opacity: 0; }
+            70% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.3s ease-out forwards;
+        }
+        
+        @keyframes slide-up {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slide-up 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        }
+        
+        @keyframes gem-drop {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+            20% { transform: translate(-50%, -150%) scale(2) rotate(180deg); opacity: 1; }
+            100% { transform: translate(-50%, -250%) scale(0) rotate(360deg); opacity: 0; }
+        }
+        .animate-gem-drop {
+            animation: gem-drop 1.5s ease-out forwards;
+        }
+        
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s infinite ease-in-out;
+        }
+        
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 3s infinite ease-in-out;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@^19.2.4",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "react/": "https://esm.sh/react@^19.2.4/"
+      }
+    }
+    </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- YANDEX GAMES SDK INITIALIZATION -->
+    <script>
+      let ysdk = null;
+      YaGames.init().then(sdk => {
+          console.log('Yandex Games SDK initialized');
+          ysdk = sdk;
+          // Notify SDK that game is ready
+          ysdk.features.LoadingAPI?.ready();
+      }).catch(err => {
+          console.error('Yandex SDK error:', err);
+      });
+
+      // Global helper for showing ads (placeholder for future implementation)
+      window.showYandexInterstitial = () => {
+          if (ysdk && ysdk.adv) {
+              ysdk.adv.showInterstitial({
+                  callbacks: {
+                      onOpen: () => console.log('Ad opened'),
+                      onClose: (wasShown) => console.log('Ad closed, shown:', wasShown),
+                      onError: (error) => console.error('Ad error:', error)
+                  }
+              });
+          }
+      };
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
